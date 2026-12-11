@@ -76,16 +76,6 @@ public class ConvexHull {
         return (b.getX() - a.getX()) * (c.getY() - a.getY()) - (b.getY() - a.getY()) * (c.getX() - a.getX()) > 0;
     }
 
-    private double findDistance(Point2D p1, Point2D p2, Point2D p) {
-        return Math.abs((p.getY() - p1.getY()) * (p2.getX() - p1.getX()) - (p2.getY() - p1.getY()) * (p.getX() - p1.getX()));
-    }
-
-    private int quickOrientation(Point2D p, Point2D q, Point2D r) {
-        double val = (q.getY() - p.getY()) * (r.getX() - q.getX()) - (q.getX() - p.getX()) * (r.getY() - q.getY());
-        if (val == 0) return 0;  // kolinearne
-        return (val > 0) ? 1 : -1; // zgodnie lub przeciwnie do ruchu wskazówek zegara
-    }
-
     private Point2D findLeftmostPoint() {
         Point2D leftmost = points.get(0);
         for (Point2D p : points) {
@@ -204,7 +194,7 @@ public class ConvexHull {
             Point2D point = points.get(i);
             points.set(i, new Point2D(point.getX() + dx, point.getY() + dy));
         }
-        calculateJarvis(); // Recalculate sides
+        calculateJarvis();
     }
 
 
@@ -247,18 +237,4 @@ public class ConvexHull {
         }
         return result;
     }
-
-    /*
-    public void detectCollision(Point2D point, List<Line> sides, Pane root, double delay) {
-        for (Line side : sides) {
-            Line2D.Double line = new Line2D.Double(side.p1.getX(), side.p1.getY(), side.p2.getX(), side.p2.getY());
-            Point2D.Double point2D = new Point2D.Double(point.getX(), point.getY());
-            if (line.ptSegDist(point2D) <= 5) {
-
-
-                break;
-            }
-        }
-
-     */
 }

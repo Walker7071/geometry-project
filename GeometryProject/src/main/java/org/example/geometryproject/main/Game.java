@@ -30,7 +30,6 @@ import org.example.geometryproject.core.Explosion;
 import org.example.geometryproject.utilities.HullLine;
 
 
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -93,8 +92,8 @@ public class Game {
 
 
         //Ustawienie muzyki
-        String path = "src/main/resources/music/main.mp3";
-        Media media = new Media(new File(path).toURI().toString());
+        String path = getClass().getResource("/music/main.mp3").toExternalForm();
+        Media media = new Media(path);
         mediaPlayer = new MediaPlayer(media);
         mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
         //mediaPlayer.setVolume(0.5);
