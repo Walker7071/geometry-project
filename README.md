@@ -1,6 +1,6 @@
 # Geometry Project: Asteroid Shooter
 
-[![CI](https://github.com/Walker7071/Geometry-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/Walker7071/Geometry-Project/actions/workflows/ci.yml)
+[![CI](https://github.com/Walker7071/geometry-project/actions/workflows/ci.yml/badge.svg)](https://github.com/Walker7071/geometry-project/actions/workflows/ci.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![JavaFX 21](https://img.shields.io/badge/JavaFX-21-blue)
 
